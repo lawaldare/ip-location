@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My IP &amp; Location</title>
+    <meta
+      name="description"
+      content="Check your current public IP address and its approximate location." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..800&amp;display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <p class="eyebrow">Your public IP address</p>
+
+      <section id="loading" aria-live="polite">
+        <p class="loading-ip">Checking…</p>
+        <p class="muted">Asking the internet what it sees.</p>
+      </section>
+
+      <section id="error" hidden>
+        <p class="error-title">Couldn't check your IP just now.</p>
+        <p class="muted">
+          The lookup services didn't answer. Check your connection and try
+          again.
+        </p>
+        <button type="button" id="retry" class="btn btn-primary">
+          Try again
+        </button>
+      </section>
+
+      <section id="result" hidden>
+        <h1 id="ip" class="ip"></h1>
+        <p id="place" class="place" hidden></p>
+
+        <div class="actions">
+          <button type="button" id="copy-ip" class="btn">Copy</button>
+          <button type="button" id="copy-details" class="btn">
+            Copy details
+          </button>
+          <button type="button" id="refresh" class="btn">Refresh</button>
+        </div>
+        <p id="checked" class="checked" aria-live="polite"></p>
+
+        <div id="pair" class="pair"></div>
+
+        <section class="card" aria-label="Location and network details">
+          <dl id="details" class="details"></dl>
+          <p id="bogon" class="bogon" hidden>
+            This is a private or reserved address, so it has no public location
+            or network details.
+          </p>
+        </section>
+
+        <p class="note">
+          IP location is approximate — it points to your network provider's
+          area, not your exact address. A VPN or mobile connection can show a
+          different city entirely.
+        </p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
